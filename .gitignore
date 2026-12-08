@@ -1,0 +1,7 @@
+# Descargas privadas, resultados locales y credenciales del TP4.
+dataset_rf/
+runs_tp4/
+yolov8n.pt
+.env
+.ipynb_checkpoints/
+TP-Trackear Productos/
