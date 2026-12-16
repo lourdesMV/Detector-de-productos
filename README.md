@@ -4,6 +4,14 @@
 
 [Ver notebook](deteccion_de_productos.ipynb) · [Ver video con tracking](runs/tracking_video/video%20cinta_tracking.mp4) · [Descargar pesos](runs/feature_extraction-2/weights/best.pt)
 
+## Demo visual
+
+[![Predicciones del detector con bounding boxes, clases y confianza](assets/detecciones_test.jpg)](runs/tracking_video/video%20cinta_tracking.mp4)
+
+*Ejemplos de predicciones sobre imágenes de test, con sus bounding boxes, clase y confianza. La imagen conserva las salidas del modelo, incluidos posibles errores; no es una anotación manual.*
+
+**[Ver el video completo con tracking](runs/tracking_video/video%20cinta_tracking.mp4)** para observar cómo cambian las detecciones y los ID entre fotogramas.
+
 ## Qué hicimos
 
 - Fotografías y anotaciones de siete presentaciones de productos con Roboflow.
@@ -33,11 +41,27 @@ En el video se procesaron **375 fotogramas** y se observaron 12 ID, con 3 rastro
 2. Ver el video anotado para observar detecciones y rastros.
 3. Revisar las métricas por clase: el promedio general no describe todos los productos por igual.
 
+## Dataset en Roboflow
+
+**[Abrir «Productos en cinta» en Roboflow](https://app.roboflow.com/lourdess-workspace-n1loi/productos-en-cinta/browse?queryText=&pageSize=100&startingIndex=0&browseQuery=true)**
+
+Las fotografías y etiquetas completas se mantienen en Roboflow. GitHub contiene el código, los pesos y las muestras de resultados; el dataset descargado se guarda localmente en `dataset_rf/`, carpeta excluida por `.gitignore`.
+
+| Dato para reproducir la descarga | Valor |
+|---|---|
+| Workspace | `lourdess-workspace-n1loi` |
+| Proyecto | `productos-en-cinta` |
+| Versión usada en el notebook | **2** |
+| Formato de exportación | **YOLOv8** |
+| Carpeta local | `dataset_rf/` |
+
+El enlace corresponde al workspace de Roboflow: iniciar sesión y contar con acceso al proyecto si la plataforma lo solicita. Compartir este enlace no cambia los permisos del dataset.
+
+Para reproducir el trabajo, seleccionar la versión 2 y exportar en formato YOLOv8, o usar la celda de descarga del notebook. Esa celda solicita una clave de Roboflow con acceso y reutiliza la carpeta local si ya existe `dataset_rf/data.yaml`. La clave se introduce al ejecutar; no debe incluirse en el README ni en archivos versionados.
+
 ## Cómo ejecutarlo
 
 Clonar el repositorio y abrir `deteccion_de_productos.ipynb` en Jupyter, VS Code o Colab. Ejecutar las celdas en orden. La primera instala las dependencias; para entrenar se recomienda GPU.
-
-El dataset se descarga desde el proyecto Roboflow configurado en el notebook. Se necesita una clave con acceso, que la celda solicita al ejecutar. También puede reutilizarse una descarga local en `dataset_rf/` que contenga `data.yaml`.
 
 Para evaluar o hacer tracking sin reentrenar, ejecutar las celdas de preparación del entorno y configuración de rutas, disponer del dataset para las métricas y cargar el peso publicado. El archivo se conserva en `runs/feature_extraction-2/weights/best.pt`; el notebook comprueba en sus metadatos que corresponde a Full Fine-Tuning.
 

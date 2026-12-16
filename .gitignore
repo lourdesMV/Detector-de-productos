@@ -5,3 +5,9 @@ yolov8n.pt
 .env
 .ipynb_checkpoints/
 TP-Trackear Productos/
+
+# Otras ubicaciones habituales de exportaciones del dataset.
+dataset/
+datasets/
+Productos-en-cinta-*/
+dataset_rf*.zip
